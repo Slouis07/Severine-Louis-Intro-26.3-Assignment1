@@ -44,7 +44,7 @@ console.log(country);
 
 console.log("Q1: My first name is ", firstName);
 console.log("Q1: My last name is ", lastName);
-console.log("Q1: I was born in the ", country);
+console.log("Q1: I was born in ", country);
 
 //OUTPUT:
 // Severine
@@ -52,7 +52,7 @@ console.log("Q1: I was born in the ", country);
 // United States
 // Q1: My first name is  Severine
 // Q1: My last name is  Louis
-// Q1: I was born in the United States
+// Q1: I was born in  United States
 
 // ---------- QUESTION 2 ----------
 // Declaring and giving numerical values to variables.
@@ -78,7 +78,7 @@ console.log("Q1: I was born in the ", country);
 //  Q2: This is a negative number: -6
 
 // PUT YOUR CODE HERE
-const floatingPoint = 6.7;
+const floatingPoint = 12.5;
 console.log(floatingPoint);
 const integer = 7;
 console.log(integer);
@@ -144,15 +144,15 @@ const firstHelloString =
   firstName +
   " " +
   lastName +
-  " and I was born in the " +
+  " and I was born in " +
   country +
   ".";
 console.log("Q4 first: ", firstHelloString);
-//Q4 first:  Hello, my name is Severine Louis and I was born in the United States.
+//Q4 first:  Hello, my name is Severine Louis and I was born in United States.
 
-const secondHelloString = `Hello, my name is ${firstName} ${lastName} and I was born in the ${country}.`;
+const secondHelloString = `Hello, my name is ${firstName} ${lastName} and I was born in ${country}.`;
 console.log("Q4 second: ", secondHelloString);
-//Q4 second:  Hello, my name is Severine Louis and I was born in the United States.
+//Q4 second:  Hello, my name is Severine Louis and I was born in United States.
 
 // ---------- QUESTION 5 ----------
 // JavaScript Math
@@ -173,7 +173,7 @@ const subtractionVariable = floatingPoint - integer;
 const additionVariable = integer + negative;
 
 console.log("Q5 subtract: ", subtractionVariable);
-//Q5 subtract:  -0.2999999999999998
+//Q5 subtract: 5.5
 console.log("Q5 add: ", additionVariable);
 //Q5 add:  2
 
@@ -202,20 +202,20 @@ console.log("Q5 add: ", additionVariable);
 //  Q6 capitalize: JANE
 
 // PUT YOUR CODE HERE
-const nameLength = 8;
+const nameLength = firstName.length;
 console.log("Q6 nameLength: ", nameLength);
-const firstInitial = "S";
+const firstInitial = firstName[0];
 console.log("Q6 firstInitial: ", firstInitial);
-const lastInitial = "L";
+const lastInitial = firstName[firstName.length - 1];
 console.log("Q6 lastInitial: ", lastInitial);
-const capitalize = "SEVERINE";
+const capitalize = firstName.toLocaleUpperCase();
 console.log("Q6 capitalize: ", capitalize);
 
 //STRETCH
 const weirdInitials =
   firstName[firstName.length - 1].toLocaleUpperCase() +
   lastName[lastName.length - 1].toLocaleUpperCase();
-console.log(weirdInitials);
+console.log("Q6 STRETCH: ", weirdInitials);
 //ES
 
 // ---------- QUESTION 7 ----------
@@ -242,6 +242,9 @@ console.log(weirdInitials);
 //  Q7 stretchAnswer type: string
 
 // PUT YOUR CODE HERE
+let answer;
+let stretchAnswer;
+
 if (integer > 10) {
   answer = true;
 } else {
@@ -258,7 +261,7 @@ console.log("Q7 answer type: ", typeof answer);
 //STRETCH
 if (integer < 10) {
   stretchAnswer = "less than";
-} else if ((integer === 10)) {
+} else if (integer === 10) {
   stretchAnswer = "equal to";
 } else if (integer > 10) {
   stretchAnswer = "greater than";
@@ -289,16 +292,18 @@ console.log("Q7 stretchAnswer type: ", typeof stretchAnswer);
 
 // PUT YOUR CODE HERE
 let age = 25;
+let ageMessage;
+
 if (age <= 30) {
-  age = "Age is just a number!";
+  ageMessage = "Age is just a number!";
 } else if (age > 30) {
-  age = "Young at heart!";
+  ageMessage = "Young at heart!";
 }
-console.log("Q8: ", age);
+console.log("Q8: ", ageMessage);
 //Q8:  Age is just a number!
 
 //STRETCH
-console.log(`${firstName}, ${age} `);
+console.log(`${firstName}, ${ageMessage}`);
 //Severine, Age is just a number!
 
 // ---------- QUESTION 9 ----------
@@ -320,7 +325,7 @@ let exampleNum = 5.9125;
 console.log("Q9 exampleNum before round: ", exampleNum);
 //Q9 exampleNum before round:  5.9125
 
-exampleNum = exampleNum.toFixed(2);
+exampleNum = Number(exampleNum.toFixed(2));
 console.log("Q9 exampleNum after round: ", exampleNum);
 //Q9 exampleNum after round:  5.91
 
@@ -400,6 +405,8 @@ const word2 = "what's up";
 
 const biggestStringLength = (word1, word2) => {
   if (word1.length > word2.length) {
+    return word1.length;
+  } else if (word1.length === word2.length) {
     return word1.length;
   } else {
     return word2.length;
